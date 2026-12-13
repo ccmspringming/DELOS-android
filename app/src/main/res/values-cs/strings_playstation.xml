@@ -118,4 +118,9 @@
     <string name="ps_help_list_fps_60">Plynulý pohyb a menší zpoždění. Vyber ho vždy, když to tvoje síť zvládne; většina her je dělaná pro 60.</string>
     <string name="ps_help_video_format_neverh265">H.264 funguje s každým dekodérem. Vyber ho, pokud se HEVC na tomto zařízení seká nebo ukazuje chyby; potřebuje větší šířku pásma a nepodporuje HDR.</string>
     <string name="ps_help_video_format_forceh265">HEVC dává lepší obraz při stejné šířce pásma a je nutný pro HDR. Nejlepší volba, když toto zařízení HEVC dekóduje dobře.</string>
+    <string name="ps_account_id_button">Zadat ID účtu</string>
+    <string name="ps_account_id_title">Zadej ID svého účtu</string>
+    <string name="ps_account_id_note">Base64 z 8 bajtů ID účtu nebo desetinné uživatelské ID. Přihlašovací stránka Sony se neotevře, takže se neukládají tokeny PSN.</string>
+    <string name="ps_account_id_action">Spárovat</string>
+    <string name="ps_account_id_bad">Tohle není ID účtu: zadej 8 bajtů v base64 nebo desetinné číslo</string>
 </resources>

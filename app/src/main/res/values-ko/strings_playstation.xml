@@ -118,4 +118,9 @@
     <string name="ps_help_list_fps_60">움직임이 부드럽고 지연이 적어요. 네트워크가 감당할 수 있다면 언제든 선택하세요. 대부분의 게임은 60에 맞춰 만들어져요.</string>
     <string name="ps_help_video_format_neverh265">H.264는 모든 디코더에서 작동해요. 이 기기에서 HEVC가 끊기거나 오류가 나면 선택하세요. 대역폭이 더 많이 필요하고 HDR은 지원하지 않아요.</string>
     <string name="ps_help_video_format_forceh265">HEVC는 같은 대역폭에서 더 좋은 화질을 제공하며, HDR에 필요해요. 이 기기가 HEVC를 잘 디코딩한다면 가장 좋은 선택이에요.</string>
+    <string name="ps_account_id_button">계정 ID 입력</string>
+    <string name="ps_account_id_title">계정 ID 입력</string>
+    <string name="ps_account_id_note">8바이트 계정 ID의 Base64 또는 10진수 사용자 ID. Sony 로그인 페이지를 열지 않으므로 PSN 토큰이 저장되지 않습니다.</string>
+    <string name="ps_account_id_action">페어링</string>
+    <string name="ps_account_id_bad">계정 ID가 아닙니다: 8바이트 Base64 또는 10진수를 입력하세요</string>
 </resources>

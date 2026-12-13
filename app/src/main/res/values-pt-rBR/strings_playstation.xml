@@ -118,4 +118,9 @@
     <string name="ps_help_list_fps_60">Movimento fluido e menos atraso. Escolha essa opção sempre que sua rede aguentar; a maioria dos jogos é feita para 60.</string>
     <string name="ps_help_video_format_neverh265">O H.264 funciona com qualquer decodificador. Escolha essa opção se o HEVC travar ou apresentar erros neste dispositivo; ele exige mais largura de banda e não tem HDR.</string>
     <string name="ps_help_video_format_forceh265">O HEVC oferece uma imagem melhor com a mesma largura de banda e é necessário para HDR. A melhor escolha quando este dispositivo decodifica bem o HEVC.</string>
+    <string name="ps_account_id_button">Inserir ID da conta</string>
+    <string name="ps_account_id_title">Insira o ID da sua conta</string>
+    <string name="ps_account_id_note">Base64 dos 8 bytes do ID da conta ou o ID de usuário decimal. A página de login da Sony não é aberta, então nenhum token PSN é guardado.</string>
+    <string name="ps_account_id_action">Emparelhar</string>
+    <string name="ps_account_id_bad">Não é um ID de conta: use 8 bytes em base64 ou o número decimal</string>
 </resources>
