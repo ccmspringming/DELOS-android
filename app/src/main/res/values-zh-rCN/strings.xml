@@ -431,4 +431,5 @@
     <string name="summary_checkbox_sound_on_device">连接USB DualSense时，串流声音通过设备的扬声器或耳机播放，而非手柄。音量键此时可调节串流音量。</string>
     <string name="title_checkbox_window_fullscreen">以全屏打开</string>
     <string name="summary_checkbox_window_fullscreen">Delos 占满整个屏幕，而不是在窗口中打开。随时可按 F11 切换。</string>
+    <!-- 免 Sony 登录页配对：手填账号 ID（主机有本地账号但未绑 PSN）。 -->
 </resources>

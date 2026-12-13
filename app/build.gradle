@@ -36,6 +36,17 @@ android {
         versionName "${versionMajor}.${versionMinor}.${versionPatch}"
         versionCode = versionMajor * 10000 + versionMinor * 100 + versionPatch
 
+        // Fork builds: -PdelosForkVersion=MAJOR.MINOR.PATCH overrides both, so each signed
+        // release can be newer than the installed app (the in-app updater compares versionName
+        // with the release tag, and Android compares versionCode when installing the update).
+        def forkVersion = project.findProperty('delosForkVersion')
+        if (forkVersion) {
+            def m = forkVersion.toString() =~ /^(\d+)\.(\d+)\.(\d+)$/
+            if (!m.matches()) throw new GradleException("bad -PdelosForkVersion: ${forkVersion}")
+            versionName forkVersion.toString()
+            versionCode = (m[0][1] as int) * 10000 + (m[0][2] as int) * 100 + (m[0][3] as int)
+        }
+
         // Full native debug symbols, so a native crash trace can be symbolicated
         ndk.debugSymbolLevel = 'FULL'
 

@@ -59,6 +59,11 @@ import com.limelight.ps.PsRegistrationClient
 import com.limelight.ps.PsRoutes
 import com.limelight.shell.ContextMenu
 import com.limelight.shell.LocalShell
+import com.limelight.shell.LocalFocusTracker
+import com.limelight.shell.Layer
+import com.limelight.shell.DialogSpec
+import com.limelight.shell.DialogField
+import com.limelight.utils.ToastKind
 import com.limelight.shell.ToastAction
 import com.limelight.shell.MenuItem
 import com.limelight.shell.Screen
@@ -127,15 +132,15 @@ fun PsStartContent(profileName: String?, requestFocus: Boolean = true) {
     val shell = LocalShell.current
     val res = textResources()
     val store = remember { PsConsoleStore.get(context) }
-    val tracker = com.limelight.shell.LocalFocusTracker.current
+    val tracker = LocalFocusTracker.current
     val feedback = com.limelight.shell.ui.LocalFeedback.current
     // The same rename dialog as a PC's: the name is used in DELOS only; empty goes back to the console's own name
     fun rename(c: PsConsole) {
         feedback.play(Cue.OPEN)
-        shell.openLayer(com.limelight.shell.Layer.Dialog(com.limelight.shell.DialogSpec(
+        shell.openLayer(Layer.Dialog(DialogSpec(
             res.getString(R.string.ps_rename_title),
             res.getString(R.string.ps_rename_note, c.console.nickname ?: c.name),
-            listOf(com.limelight.shell.DialogField(Symbols.EDIT, initial = c.name, maxLength = 24)),
+            listOf(DialogField(Symbols.EDIT, initial = c.name, maxLength = 24)),
             res.getString(R.string.devices_rename_action),
         ) { (name) ->
             store.rename(c.id, name)
@@ -315,20 +320,46 @@ private fun SignInStep(screen: Screen.PairPs, step: PsPairStep.SignIn) {
     val offered = PsPairInternet.offered(internetPlay != null, step.host.ps5, internet)
     var ticked by rememberSaveable { mutableStateOf(false) }
     val back = screen.back ?: Screen.Start
+    val tracker = LocalFocusTracker.current
+    // Pairing only needs the 8-byte account id; a console with a local account but no PSN can be given it by hand.
+    // No Sony page means no PSN tokens, so the store's account and tokens are left exactly as they were.
+    fun pinWith(accountId: String) = shell.navigate(Screen.PairPs(PsPairStep.Pin(step.host, accountId), back = back))
+    fun typeAccountId() {
+        shell.openLayer(Layer.Dialog(DialogSpec(
+            res.getString(R.string.ps_account_id_title),
+            res.getString(R.string.ps_account_id_note),
+            listOf(DialogField(Symbols.EDIT, initial = "", maxLength = 24)),
+            res.getString(R.string.ps_account_id_action),
+        ) { (text) ->
+            val id = PsManualAccount.parse(text)
+            if (id == null) {
+                // Nothing can be checked against the console yet: say it failed instead of closing silently
+                shell.showToast(res.getString(R.string.ps_account_id_bad), Symbols.ERROR, kind = ToastKind.ERROR)
+                false
+            } else {
+                // The box promised internet play, and only Sony's page can set that up
+                if (offered && ticked) shell.showToast(res.getString(R.string.ps_internet_play_not_kept), Symbols.ERROR, kind = ToastKind.ERROR)
+                pinWith(PsAccountId.toBase64(id))
+                true
+            }
+        }), tracker)
+    }
     SignInPrompt(step = 2, internet = PsPairInternet.keepsTokens(internet, offered, ticked), saved = PsPairInternet.saved(store.accountId, offered, ticked),
-        onKeep = { saved -> shell.navigate(Screen.PairPs(PsPairStep.Pin(step.host, saved), back = back)) },
+        onKeep = { saved -> pinWith(saved) },
         option = if (!offered) null else ({
             CheckOption(
                 ticked, { ticked = !ticked }, stringResource(R.string.ps_pair_internet), stringResource(if (ticked) R.string.ps_pair_internet_on else R.string.ps_pair_internet_off),
                 // 64 px under the buttons (the column's 44 and 20 more): the option is not one of them
                 Modifier.staggerEntrance().padding(top = 20.px), tag = stringResource(R.string.ps_pair_internet_tag),
             )
-        })) { outcome ->
+        }),
+        manual = { ManualAccountButton { typeAccountId() } },
+    ) { outcome ->
         store.accountId = outcome.id
         // The box asked for internet play: say whether PSN gave a sign-in that can be kept (pairing goes on either way)
         if (offered && ticked) {
-            if (outcome.internetKept) shell.showToast(res.getString(R.string.ps_internet_play_on), Symbols.PUBLIC, kind = com.limelight.utils.ToastKind.SUCCESS)
-            else shell.showToast(res.getString(R.string.ps_internet_play_not_kept), Symbols.ERROR, kind = com.limelight.utils.ToastKind.ERROR)
+            if (outcome.internetKept) shell.showToast(res.getString(R.string.ps_internet_play_on), Symbols.PUBLIC, kind = ToastKind.SUCCESS)
+            else shell.showToast(res.getString(R.string.ps_internet_play_not_kept), Symbols.ERROR, kind = ToastKind.ERROR)
         }
         shell.navigate(Screen.PairPs(PsPairStep.Pin(step.host, outcome.id), back = back))
     }
@@ -345,8 +376,8 @@ private fun InternetSignInStep(screen: Screen.PairPs) {
     val res = textResources()
     SignInPrompt(step = null, internet = true, saved = null, onKeep = {}) { outcome ->
         PsConsoleStore.get(context).accountId = outcome.id
-        if (outcome.internetKept) shell.showToast(res.getString(R.string.ps_internet_play_on), Symbols.PUBLIC, kind = com.limelight.utils.ToastKind.SUCCESS)
-        else shell.showToast(res.getString(R.string.ps_internet_play_not_kept), Symbols.ERROR, kind = com.limelight.utils.ToastKind.ERROR)
+        if (outcome.internetKept) shell.showToast(res.getString(R.string.ps_internet_play_on), Symbols.PUBLIC, kind = ToastKind.SUCCESS)
+        else shell.showToast(res.getString(R.string.ps_internet_play_not_kept), Symbols.ERROR, kind = ToastKind.ERROR)
         shell.navigate(screen.back ?: Screen.Start)
     }
 }
@@ -361,6 +392,7 @@ private fun InternetSignInStep(screen: Screen.PairPs) {
 @Composable
 private fun SignInPrompt(
     step: Int?, internet: Boolean, saved: String?, onKeep: (String) -> Unit, option: (@Composable () -> Unit)? = null,
+    manual: (@Composable () -> Unit)? = null,
     onAccount: (PsSignInOutcome.Account) -> Unit,
 ) {
     val res = textResources()
@@ -394,6 +426,7 @@ private fun SignInPrompt(
                 if (saved == null) Modifier.focusRequester(first) else Modifier, primary = saved == null)
         }
         option?.invoke()
+        manual?.invoke()
     }
 }
 
@@ -547,6 +580,30 @@ private fun DoneStep(step: PsPairStep.Done) {
             PillButton(stringResource(R.string.ps_back_to_start), Symbols.CHECK, { shell.navigate(Screen.Start) })
         }
     }
+}
+
+/**
+ * The account id typed in instead of Sony's page (pairing's way in on a console that has a local account but no PSN):
+ * base64 of the 8 bytes ("dp93cWlY034=") or the decimal user id ("9138745278763343734"). All digits read as decimal;
+ * anything else is base64, padded if the padding was left out.
+ */
+internal object PsManualAccount {
+    fun parse(text: String): ByteArray? {
+        val t = text.trim()
+        if (t.isEmpty()) return null
+        if (t.all { it.isDigit() }) {
+            // fromUserId parses an unsigned 64-bit decimal and throws outside its range
+            return runCatching { PsAccountId.fromUserId(t) }.getOrNull()?.takeIf { it.size == 8 }
+        }
+        val padded = if (t.length % 4 == 0) t else t + "=".repeat(4 - t.length % 4)
+        return PsAccountId.fromBase64(padded)
+    }
+}
+
+/** Pairing's quiet second entry: the typed account id, under the internet option. */
+@Composable
+private fun ManualAccountButton(onClick: () -> Unit) {
+    PillButton(stringResource(R.string.ps_account_id_button), Symbols.EDIT, onClick, Modifier.staggerEntrance().padding(top = 20.px))
 }
 
 /** Registration, session init and ctrl always use 9295, whatever discovery's host-request-port says (spec 5.9 (3)). */
