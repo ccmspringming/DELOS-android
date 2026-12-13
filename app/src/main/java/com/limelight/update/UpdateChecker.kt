@@ -11,7 +11,9 @@ class UpdatePolicy(val debugBuild: Boolean, val debugServer: String? = null) {
     val allowCleartext: Boolean get() = debugBuild && debugServer != null
 
     companion object {
-        const val LATEST_RELEASE_URL = "https://api.github.com/repos/DELOS-STREAM/DELOS-android/releases/latest"
+        // Fork build: updates come from this fork's signed releases, not from upstream's APKs.
+        // An upstream APK would have a different signature and could not be installed over ours.
+        const val LATEST_RELEASE_URL = "https://api.github.com/repos/ccmspringming/DELOS-android/releases/latest"
     }
 }
 

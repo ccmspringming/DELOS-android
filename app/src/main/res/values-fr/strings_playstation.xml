@@ -119,4 +119,9 @@
     <string name="ps_help_list_fps_60">Des mouvements fluides et moins de latence. Choisis cette option dès que ton réseau suit ; la plupart des jeux sont conçus pour 60.</string>
     <string name="ps_help_video_format_neverh265">H.264 fonctionne avec tous les décodeurs. Choisis-le si HEVC saccade ou affiche des erreurs sur cet appareil ; il demande plus de bande passante et ne gère pas le HDR.</string>
     <string name="ps_help_video_format_forceh265">HEVC offre une meilleure image pour la même bande passante et est nécessaire pour le HDR. Le meilleur choix si cet appareil décode bien le HEVC.</string>
+    <string name="ps_account_id_button">Saisir l\'ID du compte</string>
+    <string name="ps_account_id_title">Saisis l\'ID de ton compte</string>
+    <string name="ps_account_id_note">Base64 des 8 octets de l\'ID du compte, ou l\'ID utilisateur décimal. La page de connexion Sony ne s\'ouvre pas, donc aucun jeton PSN n\'est conservé.</string>
+    <string name="ps_account_id_action">Associer</string>
+    <string name="ps_account_id_bad">Ce n\'est pas un ID de compte : utilise 8 octets en base64 ou le nombre décimal</string>
 </resources>

@@ -119,4 +119,9 @@
     <string name="ps_help_list_fps_60">动作流畅，延迟更低。只要网络跟得上就选它；大多数游戏都是按60帧设计的。</string>
     <string name="ps_help_video_format_neverh265">H.264兼容所有解码器。如果HEVC在本设备上卡顿或出错，可以选它；它需要更多带宽，且不支持HDR。</string>
     <string name="ps_help_video_format_forceh265">HEVC在相同带宽下画质更好，HDR也必须使用它。本设备能流畅解码HEVC时的最佳选择。</string>
+    <string name="ps_account_id_button">输入账号 ID</string>
+    <string name="ps_account_id_title">输入你的账号 ID</string>
+    <string name="ps_account_id_note">8 字节账号 ID 的 Base64，或十进制用户 ID。不会打开 Sony 登录页，因此不会保存 PSN 令牌。</string>
+    <string name="ps_account_id_action">配对</string>
+    <string name="ps_account_id_bad">不是有效的账号 ID：请填 8 字节 Base64 或十进制数字</string>
 </resources>

@@ -120,4 +120,10 @@
     <string name="ps_help_list_fps_60">Fluid motion and less delay. Pick it whenever your network keeps up; most games are made for 60.</string>
     <string name="ps_help_video_format_neverh265">H.264 works with every decoder. Pick it if HEVC stutters or shows errors on this device; it needs more bandwidth and has no HDR.</string>
     <string name="ps_help_video_format_forceh265">HEVC gives a better picture for the same bandwidth and is needed for HDR. The best choice when this device decodes HEVC well.</string>
+    <!-- Pairing without Sony's page: the account id typed by hand (a console with a local account but no PSN). -->
+    <string name="ps_account_id_button">Enter account ID</string>
+    <string name="ps_account_id_title">Enter your account ID</string>
+    <string name="ps_account_id_note">Base64 of the 8-byte account id, or the decimal user id. No Sony sign-in is opened, so no PSN tokens are kept.</string>
+    <string name="ps_account_id_action">Pair</string>
+    <string name="ps_account_id_bad">Not an account ID: use 8 bytes in base64 or the decimal number</string>
 </resources>
